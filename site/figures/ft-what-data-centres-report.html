@@ -3,155 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What data centres report</title>
+<title>What Data Centres Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
-.viz-root {
-  color-scheme: light;
-  --surface: #ffffff; --page: #f9f9f9; --text-primary: #191919; --text-secondary: #666666;
-  --rule: #191919; --wash: #f3f3f3; --focus: #257de0; --quote: #f6f6f6;
+:root{
+  --bg:#FFFFFF;--card:#F7F6F4;--text:#22252C;--muted:#5F6169;--accent:#A2540D;--pale:#FFF4E4;
+  --border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.18);--chip-bg:#A2540D;--chip-fg:#FFFFFF;--rule:#22252C;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color-scheme:light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) .viz-root {
-    color-scheme: dark;
-    --surface: #191919; --page: #0b0b0b; --text-primary: #efefef; --text-secondary: #9c9c9c;
-    --rule: #efefef; --wash: #242424; --focus: #338ced; --quote: #222222;
-  }
-}
-:root[data-theme="dark"] .viz-root {
-  color-scheme: dark;
-  --surface: #191919; --page: #0b0b0b; --text-primary: #efefef; --text-secondary: #9c9c9c;
-  --rule: #efefef; --wash: #242424; --focus: #338ced; --quote: #222222;
-}
-html, body { margin: 0; background: var(--page, #f9f9f9); }
-body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-.viz-root { background: var(--surface); color: var(--text-primary); max-width: 900px; margin: 0 auto; padding: 20px 16px 28px; box-sizing: border-box; }
-h1 { font-size: 20px; line-height: 1.3; margin: 0 0 6px; font-weight: 650; }
-.sub { margin: 0 0 14px; color: var(--text-secondary); font-size: 15px; line-height: 1.45; }
-.bar { display: flex; gap: 8px; margin: 0 0 10px; }
-.bar button, .row-toggle { font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface); border: 1px solid var(--text-secondary);
-  border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-.row-toggle { border-radius: 6px; padding: 0 6px; margin-right: 8px; font-size: 12px; line-height: 20px; }
-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.scroll { overflow-x: auto; }
-table.bt { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.45; }
-table.bt th, table.bt td { border: 0; padding: 7px 10px; text-align: left; vertical-align: top; }
-table.bt thead th { border-top: 1.5px solid var(--rule); border-bottom: 1px solid var(--rule); font-weight: 650; }
-table.bt thead th .hs { display: block; font-weight: 400; color: var(--text-secondary); font-size: 12.5px; margin-top: 3px; }
-table.bt tbody { border-bottom: 1.5px solid var(--rule); }
-table.bt tbody tr.item:hover td { background: var(--wash); }
-table.bt .info { display: flex; align-items: flex-start; }
-.yes { font-weight: 650; }
-.no { color: var(--text-secondary); }
-.glyph { display: inline-block; width: 1.2em; }
-tr.passages td { padding-top: 0; }
-tr.passages[hidden] { display: none; }
-.pg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pq { background: var(--quote); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: var(--text-primary); }
-.pq .ref { display: block; color: var(--text-secondary); margin-top: 4px; }
-.gap td { padding-top: 14px; }
-.notes, .src { color: var(--text-secondary); font-size: 13px; line-height: 1.5; margin: 12px 0 0; }
-.src a { color: var(--focus); }
-@media (max-width: 560px) { .pg { grid-template-columns: 1fr; } table.bt { font-size: 13px; } }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#16181D;--card:#22252C;--text:#ECEDEF;--muted:#B4B6BD;--accent:#D9C2A0;--pale:#2B2219;
+  --border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.22);--chip-bg:#ECEDEF;--chip-fg:#16181D;--rule:#ECEDEF;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16181D;--card:#22252C;--text:#ECEDEF;--muted:#B4B6BD;--accent:#D9C2A0;--pale:#2B2219;
+  --border:rgba(255,255,255,.12);--border-strong:rgba(255,255,255,.22);--chip-bg:#ECEDEF;--chip-fg:#16181D;--rule:#ECEDEF;color-scheme:dark}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.fx-page{max-width:1000px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+.fx-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.fx-title{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.fx-sub{font-size:16px;margin:0 0 20px;max-width:800px}
+.fx-crow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 18px}
+.fx-clab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fx-pills{display:flex;flex-wrap:wrap;gap:8px}
+.mp-btn{font-family:var(--font);font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--bg);border-radius:999px;
+  padding:7px 16px;cursor:pointer;color:var(--text);transition:background .15s ease,color .15s ease,border-color .15s ease;line-height:1.25}
+.mp-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mp-btn[aria-pressed="true"]{background:var(--chip-bg);border-color:var(--chip-bg);color:var(--chip-fg)}
+.mp-btn:focus-visible,.src-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fx-scroll{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;min-width:600px;table-layout:fixed}
+table.cmp col.c1{width:38%} table.cmp col.c2,table.cmp col.c3{width:31%}
+table.cmp th,table.cmp td{border:0;padding:10px 12px;text-align:left;vertical-align:top}
+table.cmp thead th{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);vertical-align:bottom;
+  border-top:1.5px solid var(--rule);border-bottom:1px solid var(--rule);padding-top:12px;padding-bottom:12px}
+table.cmp thead .fl{font-size:15px;margin-right:6px;letter-spacing:0;vertical-align:-1px}
+table.cmp thead .hs{display:block;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);margin-top:3px}
+table.cmp tbody{border-bottom:1.5px solid var(--rule)}
+table.cmp tr.grp td{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:18px 12px 4px}
+table.cmp tr.grp:first-child td{padding-top:14px}
+table.cmp tr.item:hover td{background:var(--pale)}
+table.cmp tr.item td:first-child{border-radius:6px 0 0 6px} table.cmp tr.item td:last-child{border-radius:0 6px 6px 0}
+.lab{display:block;font-weight:600}
+.src-btn{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;
+  color:var(--accent);cursor:pointer;text-underline-offset:2px}
+.src-btn:hover{text-decoration:underline}
+.src-btn svg{width:10px;height:10px;transition:transform .15s ease}
+.src-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px 3px 8px;line-height:1.3;white-space:nowrap}
+.chip svg{width:12px;height:12px;flex:none}
+.chip.yes{background:var(--chip-bg);color:var(--chip-fg)}
+.chip.no{border:1px solid var(--border-strong);color:var(--muted);padding:2px 10px 2px 7px}
+.txt{font-size:13.5px}
+tr.pass td{padding:2px 12px 14px}
+tr.pass[hidden]{display:none}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pq{margin:0;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:12px 14px}
+.pq figcaption{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;display:flex;gap:6px;align-items:center}
+.pq figcaption .fl{font-size:14px;letter-spacing:0}
+.pq blockquote,.pq p{margin:0;font-size:13px;line-height:1.55}
+.pq p{color:var(--muted)}
+.fx-note{font-size:13px;line-height:1.6;margin:18px 0 0;max-width:840px}
+.fx-src{font-size:12px;color:var(--muted);margin-top:10px}
+.fx-src a{color:var(--accent);text-underline-offset:2px}
+@media (max-width:600px){.pg{grid-template-columns:1fr}.mp-btn{font-size:13px;padding:6px 13px}
+  table.cmp{min-width:0;font-size:13px} table.cmp col.c1{width:40%} table.cmp col.c2,table.cmp col.c3{width:30%}
+  table.cmp th,table.cmp td{padding:9px 6px} table.cmp tr.grp td{padding-left:6px} tr.pass td{padding:2px 0 12px}
+  table.cmp thead .hs{display:none} table.cmp thead .fl{display:block;margin:0 0 4px}
+  .chip{font-size:11.5px;padding:2px 8px 2px 6px}.chip.no{padding:1px 7px 1px 5px}.txt{font-size:12.5px}}
 </style>
 </head>
 <body>
-<main class="viz-root">
-  <h1>What a data centre must report, and to whom</h1>
-  <p class="sub">The information that the US rule of 19 November 2026 asks for when a data centre in any country supplies computing power for a recommendation feed to a company headquartered in China without a licence, against the information that the EU asks every data centre of at least 500 kilowatts in its member states to report each year.</p>
-  <div class="bar"><button type="button" id="all" aria-pressed="false">Show every source passage</button></div>
-  <div class="scroll">
-  <table class="bt" id="tbl">
+<main class="fx-page">
+<section class="fx-fig">
+  <p class="fx-eyebrow">Figure 2</p>
+  <h1 class="fx-title">What a data centre must report, and to whom</h1>
+  <p class="fx-sub">The information that the US rule of 19 November 2026 asks for when a data centre in any country supplies computing power for a recommendation feed to a company headquartered in China without a licence, against the information that the EU asks every data centre of at least 500 kilowatts in EU member states to report each year.</p>
+  <div class="fx-crow"><span class="fx-clab" id="lab-p">Source passages</span><div class="fx-pills" role="group" aria-labelledby="lab-p">
+    <button type="button" class="mp-btn" data-p="hide" aria-pressed="true">Hide all</button>
+    <button type="button" class="mp-btn" data-p="show" aria-pressed="false">Show all</button></div></div>
+  <div class="fx-scroll">
+  <table class="cmp" id="tbl">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
     <thead><tr>
       <th scope="col">Information</th>
-      <th scope="col">US rule<span class="hs">Report to the US Commerce Department</span></th>
-      <th scope="col">EU database on data centres<span class="hs">Report to the European Commission's database</span></th>
+      <th scope="col"><span class="fl" aria-hidden="true">&#x1F1FA;&#x1F1F8;</span>US rule<span class="hs">Report to the US Commerce Department</span></th>
+      <th scope="col"><span class="fl" aria-hidden="true">&#x1F1EA;&#x1F1FA;</span>EU database on data centres<span class="hs">Report to the European Commission&#8217;s database</span></th>
     </tr></thead>
     <tbody></tbody>
   </table>
   </div>
-  <p class="notes">The US report applies only where the computing power serves a recommendation feed and nothing else; any other supply of large amounts of computing power to a company headquartered in China needs a licence. The law firm Gibson Dunn notes that the rule leaves doubt about whether this exemption is permanent. The EU database covers data centres in EU member states; Norway, where the Glomfjord and Hamar sites stand, is outside the EU.</p>
-  <p class="src">Sources: Bureau of Industry and Security, US Department of Commerce, &#8220;Addressing remote access to advanced semiconductors&#8221;, Federal Register 91 FR 74970, 19 November 2026, section 744.24, <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf" target="_blank" rel="noopener">link</a>; Commission Delegated Regulation (EU) 2024/1364 of 14 March 2024, Annexes I and II, <a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj" target="_blank" rel="noopener">link</a>; Bureau of Industry and Security, End-User Review Committee, <a href="https://www.bis.gov/about-bis/bis-leadership-and-offices/end-user-review-committee" target="_blank" rel="noopener">link</a>; Gibson Dunn, November 2026, <a href="https://www.gibsondunn.com/wp-content/uploads/2026/11/bis-expands-advanced-computing-controls-to-address-data-center-remote-access-and-third-country-diversion.pdf" target="_blank" rel="noopener">link</a>.</p>
+  <p class="fx-note">The table lists every item that the US report asks for and six of the items that the EU annexes ask for. The US report applies only where the computing power serves a recommendation feed and nothing else; any other supply of large amounts of computing power to a company headquartered in China needs a licence. The law firm Gibson Dunn notes that the rule casts doubt on whether this exemption is permanent, because the preamble of the rule also says that data centres serving recommendation feeds must obtain a licence after 90 days. The End-User Review Committee is the body of the US government that votes on additions to the Entity List, America&#8217;s export blacklist. The EU database covers data centres in EU member states; Norway, where the Glomfjord and Hamar sites stand, is outside the EU.</p>
+  <p class="fx-note fx-src">Sources: Bureau of Industry and Security, US Department of Commerce, &#8220;Addressing remote access to advanced semiconductors&#8221;, Federal Register 91 FR 74970, 19 November 2026, section 744.24, <a href="https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf" target="_blank" rel="noopener">govinfo.gov</a>; Commission Delegated Regulation (EU) 2024/1364 of 14 March 2024, Article 1, recital 10 and Annexes I and II, <a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj" target="_blank" rel="noopener">eur-lex.europa.eu</a>; Bureau of Industry and Security, End-User Review Committee, <a href="https://www.bis.gov/about-bis/bis-leadership-and-offices/end-user-review-committee" target="_blank" rel="noopener">bis.gov</a>; Gibson Dunn, November 2026, <a href="https://www.gibsondunn.com/wp-content/uploads/2026/11/bis-expands-advanced-computing-controls-to-address-data-center-remote-access-and-third-country-diversion.pdf" target="_blank" rel="noopener">gibsondunn.com</a>.</p>
+</section>
 </main>
 <script>
 (function () {
-  var R = 'Rule of 19 November 2026, section 744.24(b)(2)';
-  var E = 'Delegated Regulation (EU) 2024/1364';
-  var ROWS = [
-    { info: 'Name of the customer that receives the computing power', us: 1, eu: 0,
-      usq: ['(i) The name of the company headquartered in, or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR.', R + '(i)'],
-      euq: ['Annex I asks for the name, owner, operator, location and type of the data centre. Neither annex asks about customers.', E + ', Annexes I and II (summary)'] },
-    { info: 'Computing power supplied to that customer', us: 1, eu: 0,
-      usq: ['(ii) The sum of the total processing performance (TPP, as defined in the Technical Notes to ECCN 3A090) of all of the ICs or commodities specified in paragraph (a)(1) provided to or for the company specified in (b)(2)(i).', R + '(ii)'],
-      euq: ['Annex II asks for the installed information technology power of the whole data centre, in kilowatts, not for the power supplied to any customer.', E + ', Annex II (summary)'] },
-    { info: 'Checks on how the customer uses the computing power', us: 1, eu: 0,
-      usq: ['(iii) The due diligence performed to ensure the computing power access is exclusively being provided for a ‘commercial recommender system.’', R + '(iii)'],
-      euq: ['No corresponding item.', E] },
-    { info: 'Owner and operator of the data centre', us: 0, eu: 1,
-      usq: ['The report asks only for the three items above.', R + ' (summary)'],
-      euq: ['(b) Owner and operator of the data centre including the name and contact details of the owner and of the operator of the reporting data centre.', E + ', Annex I, point 1(b)'] },
-    { info: 'Location of the data centre', us: 0, eu: 1,
-      usq: ['No corresponding item.', R],
-      euq: ['(c) Location of the data centre is the Local Administrative Unit Code (LAU code) of the location of the reporting data centre (building or site) expressed in accordance with the most recent LAU tables published by Eurostat.', E + ', Annex I, point 1(c)'] },
-    { info: 'Installed power for computing equipment', us: 0, eu: 1,
-      usq: ['No corresponding item.', R],
-      euq: ['(a) Installed information technology power demand (‘PD IT’, in kW), as defined in Article 2.', E + ', Annex II, point 1(a)'] },
-    { info: 'Total energy used', us: 0, eu: 1,
-      usq: ['No corresponding item.', R],
-      euq: ['(d) Total energy consumption (‘E DC’, in kWh) of the reporting data centre shall be measured as defined by, and by using the methodology in the CEN/CENELEC EN 50600-4-2 standard or equivalent.', E + ', Annex II, point 1(d)'] },
-    { info: 'Water used', us: 0, eu: 1,
-      usq: ['No corresponding item.', R],
-      euq: ['Total water input (‘W IN’, in cubic metres) shall be measured as defined by, and by using the methodology set out in the CEN/CENELEC EN 50600-4-9 standard WUE Category 2, or if not possible, the methodology set out in Category 1, or equivalent standard.', E + ', Annex II'] },
-    { info: 'Waste heat reused', us: 0, eu: 1,
-      usq: ['No corresponding item.', R],
-      euq: ['Waste heat reused (‘E REUSE’, in kWh) shall be measured as defined by, and by using the methodology set out in, the CEN/CENELEC EN 50600-4-6 standard or equivalent.', E + ', Annex II'] },
-    { info: 'Who receives the report', gap: true,
-      ust: 'The US Commerce Department, which shares the report with the End-User Review Committee, the body that votes on additions to the Entity List, America’s export blacklist',
-      eut: 'The European database on data centres, which makes the figures public only in aggregate form',
-      usq: ['… you submit the following information to https://www.bis.gov/ai/exclusionnote submission, which will be shared with the End User Review Committee.', R],
-      euq: ['To ensure uniform reporting, and the availability of the reported data to the public in an aggregated form, … the Commission is to establish, a European database on data centres, in accordance with Article 12(3) of Directive (EU) 2023/1791.', E + ', recital 10'] },
-    { info: 'Where the obligation applies',
-      ust: 'Data centres in any country',
-      eut: 'Data centres in EU member states',
-      usq: ['… for use in a data center to or within any destination worldwide that will provide access to more than 12,000,000 ‘‘aggregate TPP’’ …', 'Rule of 19 November 2026, section 744.24(a)(1)'],
-      euq: ['… the information and key performance indicators to be communicated to the European database by the operators of data centres with an installed information technology power demand of at least 500 kW …', E + ', Article 1'] }
+  var US = 'US rule, section 744.24', EU = 'Regulation (EU) 2024/1364';
+  /* q: [text, reference, 1 when the text quotes the document word for word] */
+  var GROUPS = [
+    { name: 'About the customer', rows: [
+      { info: 'Name of the customer that receives the computing power', us: 1, eu: 0,
+        usq: ['(i) The name of the company headquartered in, or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5 in supplement no. 1 to part 740 of the EAR.', US + '(b)(2)(i)', 1],
+        euq: ['Annex I asks for the name, owner, operator, location and type of the data centre and the month in which the data centre started operation. Neither annex asks for the name of any customer.', EU + ', Annexes I and II', 0] },
+      { info: 'Computing power supplied to that customer', us: 1, eu: 0,
+        usq: ['(ii) The sum of the total processing performance (TPP, as defined in the Technical Notes to ECCN 3A090) of all of the ICs or commodities specified in paragraph (a)(1) provided to or for the company specified in (b)(2)(i).', US + '(b)(2)(ii)', 1],
+        euq: ['Annex II asks for the installed information technology power demand of the whole data centre, in kilowatts, not for the computing power supplied to any customer.', EU + ', Annex II, point 1(a)', 0] },
+      { info: 'Checks on how the customer uses the computing power', us: 1, eu: 0,
+        usq: ['(iii) The due diligence performed to ensure the computing power access is exclusively being provided for a ‘commercial recommender system.’', US + '(b)(2)(iii)', 1],
+        euq: ['No corresponding item.', EU, 0] }
+    ] },
+    { name: 'About the data centre', rows: [
+      { info: 'Owner and operator of the data centre', us: 0, eu: 1,
+        usq: ['The report asks only for the three items about the customer.', US + '(b)(2)', 0],
+        euq: ['(b) Owner and operator of the data centre including the name and contact details of the owner and of the operator of the reporting data centre.', EU + ', Annex I, point 1(b)', 1] },
+      { info: 'Location of the data centre', us: 0, eu: 1,
+        usq: ['No corresponding item.', US + '(b)(2)', 0],
+        euq: ['(c) Location of the data centre is the Local Administrative Unit Code (LAU code) of the location of the reporting data centre (building or site) expressed in accordance with the most recent LAU tables published by Eurostat.', EU + ', Annex I, point 1(c)', 1] },
+      { info: 'Installed power for computing equipment', us: 0, eu: 1,
+        usq: ['No corresponding item.', US + '(b)(2)', 0],
+        euq: ['(a) Installed information technology power demand (‘PD IT’, in kW), as defined in Article 2.', EU + ', Annex II, point 1(a)', 1] },
+      { info: 'Total energy used', us: 0, eu: 1,
+        usq: ['No corresponding item.', US + '(b)(2)', 0],
+        euq: ['(d) Total energy consumption (‘E DC’, in kWh) of the reporting data centre shall be measured as defined by, and by using the methodology in the CEN/CENELEC EN 50600-4-2 standard or equivalent.', EU + ', Annex II, point 1(d)', 1] },
+      { info: 'Water used', us: 0, eu: 1,
+        usq: ['No corresponding item.', US + '(b)(2)', 0],
+        euq: ['(h) Total water input (‘W IN’, in cubic metres) shall be measured as defined by, and by using the methodology set out in the CEN/CENELEC EN 50600-4-9 standard WUE Category 2, or if not possible, the methodology set out in Category 1, or equivalent standard.', EU + ', Annex II, point 1(h)', 1] },
+      { info: 'Waste heat reused', us: 0, eu: 1,
+        usq: ['No corresponding item.', US + '(b)(2)', 0],
+        euq: ['(j) Waste heat reused (‘E REUSE’, in kWh) shall be measured as defined by, and by using the methodology set out in, the CEN/CENELEC EN 50600-4-6 standard or equivalent.', EU + ', Annex II, point 1(j)', 1] }
+    ] },
+    { name: 'About the report', rows: [
+      { info: 'Who receives the report',
+        ust: 'The US Commerce Department, which shares the report with the End-User Review Committee',
+        eut: 'The European database on data centres, which publishes only aggregate figures',
+        usq: ['… you submit the following information to https://www.bis.gov/ai/exclusionnotesubmission, which will be shared with the End User Review Committee.', US + '(b)(2)', 1],
+        euq: ['To ensure uniform reporting, and the availability of the reported data to the public in an aggregated form, … the Commission is to establish, a European database on data centres, in accordance with Article 12(3) of Directive (EU) 2023/1791.', EU + ', recital 10', 1] },
+      { info: 'Where the obligation applies',
+        ust: 'Data centres in any country',
+        eut: 'Data centres in EU member states',
+        usq: ['… destined to a data center to or within any destination worldwide that is providing or will provide access to more than 12,000,000 “aggregate TPP” either at one data center or through ‘linked data centers’ to or for companies headquartered in, or whose ultimate parent company is headquartered in, Macau or a destination specified in Country Group D:5 …', US + '(a)(1)', 1],
+        euq: ['… the information and key performance indicators to be communicated to the European database by the operators of data centres with an installed information technology power demand of at least 500 kW …', EU + ', Article 1', 1] }
+    ] }
   ];
-  var tbody = document.querySelector('#tbl tbody');
-  function cellVal(v, txt) {
-    var td = document.createElement('td');
-    if (txt) { td.textContent = txt; return td; }
-    var g = document.createElement('span'); g.className = 'glyph'; g.setAttribute('aria-hidden', 'true'); g.textContent = v ? '●' : '○';
-    var t = document.createElement('span'); t.className = v ? 'yes' : 'no'; t.textContent = v ? 'Yes' : 'No';
-    td.appendChild(g); td.appendChild(t); return td;
+  var CHECK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4 4.8 9 9.8 3.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var DASH = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function cell(v, txt) { return txt ? '<span class="txt">' + esc(txt) + '</span>' : v ? '<span class="chip yes">' + CHECK + 'Yes</span>' : '<span class="chip no">' + DASH + 'No</span>'; }
+  function quote(q, flag) {
+    var body = q[2] ? '<blockquote>“' + esc(q[0]) + '”</blockquote>' : '<p>' + esc(q[0]) + '</p>';
+    return '<figure class="pq"><figcaption><span class="fl" aria-hidden="true">' + flag + '</span>' + esc(q[1]) + (q[2] ? '' : ', summary') + '</figcaption>' + body + '</figure>';
   }
-  function quote(q) {
-    var d = document.createElement('div'); d.className = 'pq';
-    var t = document.createElement('span'); t.textContent = q[0]; d.appendChild(t);
-    var r = document.createElement('span'); r.className = 'ref'; r.textContent = q[1]; d.appendChild(r); return d;
+  var tbody = document.querySelector('#tbl tbody'), pairs = [], n = 0;
+  GROUPS.forEach(function (g) {
+    var gr = document.createElement('tr'); gr.className = 'grp'; gr.innerHTML = '<td colspan="3">' + g.name + '</td>'; tbody.appendChild(gr);
+    g.rows.forEach(function (r) {
+      var id = 'p' + (n++);
+      var tr = document.createElement('tr'); tr.className = 'item';
+      tr.innerHTML = '<td><span class="lab">' + esc(r.info) + '</span><button type="button" class="src-btn" aria-expanded="false" aria-controls="' + id + '">' +
+        '<span>Passages</span>' + CHEV + '</button></td><td>' + cell(r.us, r.ust) + '</td><td>' + cell(r.eu, r.eut) + '</td>';
+      var pr = document.createElement('tr'); pr.className = 'pass'; pr.id = id; pr.hidden = true;
+      pr.innerHTML = '<td colspan="3"><div class="pg">' + quote(r.usq, '🇺🇸') + quote(r.euq, '🇪🇺') + '</div></td>';
+      tbody.appendChild(tr); tbody.appendChild(pr);
+      var b = tr.querySelector('.src-btn');
+      b.setAttribute('aria-label', 'Show the source passages for ' + r.info.toLowerCase());
+      b.addEventListener('click', function () { set(pairs.indexOf(pair), pr.hidden); sync(); });
+      var pair = { b: b, tr: tr, pr: pr, info: r.info }; pairs.push(pair);
+    });
+  });
+  function set(i, open) {
+    var p = pairs[i]; p.pr.hidden = !open; p.tr.classList.toggle('open', open);
+    p.b.setAttribute('aria-expanded', String(open)); p.b.firstChild.textContent = open ? 'Hide passages' : 'Passages';
+    p.b.setAttribute('aria-label', (open ? 'Hide' : 'Show') + ' the source passages for ' + p.info.toLowerCase());
   }
-  var toggles = [];
-  ROWS.forEach(function (row, i) {
-    var tr = document.createElement('tr'); tr.className = 'item' + (row.gap ? ' gap' : '');
-    var th = document.createElement('td'); var wrap = document.createElement('div'); wrap.className = 'info';
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'row-toggle'; b.textContent = 'Source';
-    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'p' + i);
-    b.setAttribute('aria-label', 'Show the source passages for ' + row.info);
-    var lab = document.createElement('span'); lab.textContent = row.info;
-    wrap.appendChild(b); wrap.appendChild(lab); th.appendChild(wrap); tr.appendChild(th);
-    tr.appendChild(cellVal(row.us, row.ust)); tr.appendChild(cellVal(row.eu, row.eut));
-    tbody.appendChild(tr);
-    var pr = document.createElement('tr'); pr.className = 'passages'; pr.id = 'p' + i; pr.hidden = true;
-    var pd = document.createElement('td'); pd.colSpan = 3; var grid = document.createElement('div'); grid.className = 'pg';
-    grid.appendChild(quote(row.usq)); grid.appendChild(quote(row.euq)); pd.appendChild(grid); pr.appendChild(pd);
-    tbody.appendChild(pr);
-    b.addEventListener('click', function () { var open = pr.hidden; pr.hidden = !open; b.setAttribute('aria-expanded', String(open)); });
-    toggles.push([b, pr]);
-  });
-  var all = document.getElementById('all');
-  all.addEventListener('click', function () {
-    var open = all.getAttribute('aria-pressed') !== 'true';
-    all.setAttribute('aria-pressed', String(open)); all.textContent = open ? 'Hide every source passage' : 'Show every source passage';
-    toggles.forEach(function (t) { t[1].hidden = !open; t[0].setAttribute('aria-expanded', String(open)); });
-  });
+  var ctl = document.querySelectorAll('[data-p]');
+  function sync() {
+    var open = pairs.filter(function (p) { return !p.pr.hidden; }).length;
+    ctl.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.p === 'show' ? open === pairs.length : open === 0)); });
+  }
+  ctl.forEach(function (c) { c.addEventListener('click', function () { var o = c.dataset.p === 'show'; pairs.forEach(function (p, i) { set(i, o); }); sync(); }); });
 })();
 </script>
 </body>
